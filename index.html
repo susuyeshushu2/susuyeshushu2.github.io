@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="一个关于新科技、AI 与实用工具的个人整理站。">
+  <title>新知手记｜科技 · AI · 工具</title>
+  <style>
+    :root {
+      --paper: #f5f7fb;
+      --ink: #111a2e;
+      --muted: #657087;
+      --line: #dfe5ef;
+      --blue: #3d58e8;
+      --cyan: #85e8e8;
+      --card: #fff;
+      --navy: #111a2e;
+      --soft-blue: #eef1ff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: "Iowan Old Style", "Noto Serif SC", "Songti SC", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; background: var(--navy); color: var(--cyan); font-size: 17px; }
+    .brand small { display: block; margin-top: 2px; color: #8490a5; font-size: 9px; font-weight: 650; letter-spacing: .12em; }
+    nav { display: flex; align-items: center; gap: 28px; color: #58647a; font-size: 13px; }
+    nav a:hover { color: var(--blue); }
+    .nav-cta { padding: 10px 15px; border: 1px solid #cbd3e1; border-radius: 999px; color: var(--ink); }
+    .hero { display: grid; grid-template-columns: 1fr .95fr; gap: 62px; align-items: center; padding: 66px 0 60px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid #d9def1; border-radius: 999px; background: #fff; color: #4656bd; font-size: 11px; font-weight: 750; letter-spacing: .06em; }
+    .eyebrow i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #5e71f0; box-shadow: 0 0 0 4px #5e71f01c; }
+    h1 { max-width: 650px; margin: 24px 0 0; font-family: var(--serif); font-size: clamp(44px, 6vw, 70px); font-weight: 600; letter-spacing: -.055em; line-height: 1.16; }
+    h1 em { color: var(--blue); font-style: normal; }
+    .hero-copy { max-width: 490px; margin: 20px 0 0; color: var(--muted); font-size: 15px; line-height: 1.95; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: var(--blue); box-shadow: 0 8px 20px #3d58e82b; }
+    .button-primary:hover { background: #3049cf; }
+    .button-secondary { border: 1px solid var(--line); background: white; }
+    .arrow { font-size: 17px; line-height: 1; }
+    .hero-visual { position: relative; min-height: 370px; overflow: hidden; border-radius: 22px; background: #101333; box-shadow: 0 24px 60px #18245020; }
+    .hero-visual::after { position: absolute; inset: 0; background: linear-gradient(180deg, #11132600 32%, #111326a6 100%); content: ""; }
+    .hero-visual img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+    .visual-top, .visual-caption { position: absolute; z-index: 1; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: center; color: white; }
+    .visual-top { top: 20px; }
+    .visual-tag { padding: 8px 11px; border: 1px solid #ffffff4d; border-radius: 99px; background: #0b102b66; backdrop-filter: blur(8px); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .visual-tag:last-child { color: #b9f4f1; }
+    .visual-caption { bottom: 22px; align-items: end; }
+    .visual-caption small { display: block; margin-bottom: 7px; color: #b8c9e4; font-size: 10px; letter-spacing: .14em; }
+    .visual-caption strong { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .visual-caption .orb { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #ffffff5c; border-radius: 50%; color: var(--cyan); font-size: 18px; }
+    .topic-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 31px; }
+    .topic { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: #556177; background: #ffffff9c; font-size: 11px; }
+    .section { padding: 76px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .kicker { margin: 0 0 11px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 43px); font-weight: 600; letter-spacing: -.04em; }
+    .section-desc { max-width: 440px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .tool-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .search { position: relative; width: min(330px, 100%); }
+    .search span { position: absolute; top: 50%; left: 14px; color: #8993a8; transform: translateY(-50%); }
+    .search input { width: 100%; height: 42px; padding: 0 14px 0 39px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: white; color: var(--ink); font-size: 12px; }
+    .search input:focus { border-color: #9ba7ff; box-shadow: 0 0 0 3px #5668ec18; }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+    .filter { padding: 9px 13px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #647088; cursor: pointer; font-size: 11px; }
+    .filter:hover, .filter.active { border-color: #d8defd; background: var(--soft-blue); color: #354bc8; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tool-card { min-height: 205px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .tool-card:hover { transform: translateY(-3px); border-color: #c5cafa; box-shadow: 0 16px 34px #16234b0b; }
+    .tool-top { display: flex; align-items: center; justify-content: space-between; }
+    .tool-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--soft-blue); color: #4056d9; font-size: 15px; font-weight: 800; }
+    .tool-cat { color: #8993a7; font-size: 10px; }
+    .tool-card h3 { margin: 19px 0 7px; font-size: 16px; font-weight: 750; }
+    .tool-card p { min-height: 41px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .tool-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 15px; color: var(--blue); font-size: 11px; font-weight: 750; }
+    .tool-link:hover { text-decoration: underline; }
+    .empty { display: none; padding: 30px 16px; border: 1px dashed #cbd3e1; border-radius: 14px; color: var(--muted); text-align: center; font-size: 13px; }
+    .disclosure { margin-top: 15px; color: #7b869a; font-size: 10px; line-height: 1.8; }
+    .inbox { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; padding: 30px; border: 1px solid #dbe2f1; border-radius: 20px; background: linear-gradient(135deg, #eef1ff, #fbfcff 72%); }
+    .inbox h2 { font-size: 31px; }
+    .inbox-copy { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .privacy-note { display: inline-flex; gap: 7px; align-items: center; margin-top: 17px; color: #53617a; font-size: 10px; }
+    .privacy-note b { color: #4056d9; }
+    .capture-form { display: grid; grid-template-columns: 1fr 155px; gap: 10px; }
+    .capture-form input, .capture-form select, .capture-form textarea { width: 100%; min-height: 42px; padding: 11px 12px; border: 1px solid #dbe1ed; border-radius: 10px; outline: none; background: white; color: var(--ink); font-size: 11px; }
+    .capture-form input:focus, .capture-form select:focus, .capture-form textarea:focus { border-color: #9ba7ff; }
+    .capture-form textarea { min-height: 72px; resize: vertical; grid-column: 1 / -1; }
+    .capture-form .full { grid-column: 1 / -1; }
+    .capture-form button { width: fit-content; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--navy); color: white; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .saved-list { display: grid; gap: 8px; margin-top: 14px; }
+    .saved-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 12px; border: 1px solid #e1e5f0; border-radius: 11px; background: #fff; }
+    .saved-item strong { display: block; font-size: 11px; }
+    .saved-item a, .saved-item small { display: inline-block; margin-top: 4px; color: #718099; font-size: 9px; overflow-wrap: anywhere; }
+    .saved-item button { flex: 0 0 auto; border: 0; background: transparent; color: #8791a5; cursor: pointer; font-size: 10px; }
+    .saved-empty { padding: 12px 0; color: #8490a4; font-size: 10px; }
+    .journal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .journal-card { min-height: 205px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .journal-meta { display: flex; align-items: center; justify-content: space-between; color: #8a94a7; font-size: 10px; }
+    .pending { padding: 5px 8px; border-radius: 999px; background: #f2f3f6; color: #798397; font-size: 9px; }
+    .journal-card h3 { margin: 32px 0 10px; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .journal-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .future { padding: 65px 0 72px; background: var(--navy); color: white; }
+    .future .kicker { color: #9aa8ff; }
+    .future .section-desc { color: #a7b0c2; }
+    .future-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 27px; }
+    .future-card { min-height: 155px; padding: 20px; border: 1px solid #ffffff20; border-radius: 15px; background: #ffffff08; }
+    .future-card span { color: #9eabff; font-size: 10px; letter-spacing: .06em; }
+    .future-card h3 { margin: 18px 0 7px; font-size: 15px; }
+    .future-card p { margin: 0; color: #a9b2c4; font-size: 10px; line-height: 1.8; }
+    .future-note { margin: 19px 0 0; color: #aab3c5; font-size: 10px; line-height: 1.8; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 26px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .about h2 { font-size: 28px; }
+    .about p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.95; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 30px; color: #8791a4; font-size: 10px; }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 36px, 620px); }
+      nav { gap: 14px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 49px 0 45px; }
+      h1 { font-size: clamp(45px, 11vw, 64px); }
+      .hero-copy { font-size: 13px; }
+      .hero-visual { min-height: 290px; }
+      .section { padding: 60px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 12px; }
+      .tool-controls { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      .tool-grid, .journal { grid-template-columns: 1fr 1fr; }
+      .tool-card { min-height: 190px; }
+      .inbox { grid-template-columns: 1fr; gap: 20px; padding: 23px; }
+      .future-grid { grid-template-columns: 1fr; }
+      .future-card { min-height: 130px; }
+    }
+    @media (max-width: 520px) {
+      .topbar { min-height: 66px; }
+      .brand { font-size: 13px; }
+      .nav-cta { padding: 9px 12px; font-size: 11px; }
+      .hero-visual { min-height: 245px; border-radius: 17px; }
+      .visual-caption strong { font-size: 20px; }
+      .tool-grid, .journal { grid-template-columns: 1fr; }
+      .tool-card { min-height: 176px; }
+      .journal-card { min-height: 175px; }
+      .capture-form { grid-template-columns: 1fr; }
+      .capture-form input, .capture-form select, .capture-form textarea, .capture-form .full { grid-column: 1; }
+      .about { grid-template-columns: 1fr; gap: 13px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark">新</span><span>新知手记<small>TECH · AI · TOOLS</small></span></a>
+      <nav aria-label="主导航">
+        <a href="#tools">工具目录</a>
+        <a href="#inbox">收集箱</a>
+        <a href="#journal">观察笔记</a>
+        <a class="nav-cta" href="#future">订阅与合作　↗</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow"><i></i> 新科技 · AI · 工具收藏</div>
+          <h1 id="hero-title">把新知收集好，<br><em>让技术变得好用。</em></h1>
+          <p class="hero-copy">一个围绕新科技、AI 与实用工具的个人整理站。收纳工具入口、观察线索和灵感笔记，慢慢长成自己的知识库。介绍、文章和联系方式都可以由你补充。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tools">逛逛工具目录 <span class="arrow">↓</span></a>
+            <a class="button button-secondary" href="#inbox">记下一条线索</a>
+          </div>
+          <div class="topic-row" aria-label="内容主题"><span class="topic">AI 工具</span><span class="topic">新技术观察</span><span class="topic">效率工作流</span><span class="topic">个人知识库</span></div>
+        </div>
+        <div class="hero-visual" aria-label="科技网络主视觉">
+          <img src="tech-1.jpg" alt="蓝色科技网络与光点">
+          <div class="visual-top"><span class="visual-tag">FIELD NOTES / 001</span><span class="visual-tag">收集 · 筛选 · 分享</span></div>
+          <div class="visual-caption"><div><small>KEEP WHAT MATTERS</small><strong>好奇心，值得被整理。</strong></div><span class="orb">✳</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="tools">
+        <div class="section-head">
+          <div><p class="kicker">01 / TOOLBOX</p><h2>工具目录</h2></div>
+          <p class="section-desc">从常见 AI 工具开始整理。可按类别筛选或直接搜索；收录仅作索引，不代表背书，功能和可用情况请以官方页面为准。</p>
+        </div>
+        <div class="tool-controls">
+          <label class="search"><span aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="搜索名称、用途或类别…" aria-label="搜索工具"></label>
+          <div class="filters" role="group" aria-label="按类别筛选工具">
+            <button class="filter active" type="button" data-filter="all">全部</button>
+            <button class="filter" type="button" data-filter="对话">对话</button>
+            <button class="filter" type="button" data-filter="搜索">搜索</button>
+            <button class="filter" type="button" data-filter="编程">编程</button>
+            <button class="filter" type="button" data-filter="创作">创作</button>
+            <button class="filter" type="button" data-filter="效率">效率</button>
+          </div>
+        </div>
+        <div class="tool-grid" id="tool-grid" aria-live="polite">
+          <article class="tool-card" data-category="对话" data-search="ChatGPT OpenAI 对话 写作 头脑风暴 人工智能">
+            <div class="tool-top"><span class="tool-icon">C</span><span class="tool-cat">对话 · OpenAI</span></div><h3>ChatGPT</h3><p>通用 AI 助手，可用于探索问题、起草内容与迭代想法。</p><a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a>
+          </article>
+          <article class="tool-card" data-category="对话" data-search="Claude Anthropic 对话 阅读 写作 长文本 人工智能">
+            <div class="tool-top"><span class="tool-icon">Cl</span><span class="tool-cat">对话 · Anthropic</span></div><h3>Claude</h3><p>AI 对话与文本协作工具，可探索阅读、写作和问题分析场景。</p><a class="tool-link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a>
+          </article>
+          <article class="tool-card" data-category="搜索" data-search="Perplexity 搜索 研究 答案 来源 检索">
+            <div class="tool-top"><span class="tool-icon">P</span><span class="tool-cat">搜索 · 研究</span></div><h3>Perplexity</h3><p>面向问题检索的答案引擎；查资料时仍建议打开并核对原始来源。</p><a class="tool-link" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a>
+          </article>
+          <article class="tool-card" data-category="编程" data-search="Cursor 编程 代码 编辑器 开发 AI">
+            <div class="tool-top"><span class="tool-icon">↳</span><span class="tool-cat">编程 · 开发</span></div><h3>Cursor</h3><p>面向开发的代码编辑器，可在项目中配合 AI 辅助编写和理解代码。</p><a class="tool-link" href="https://www.cursor.com/" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a>
+          </article>
+          <article class="tool-card" data-category="创作" data-search="Midjourney 创作 图像 视觉 生成">
+            <div class="tool-top"><span class="tool-icon">M</span><span class="tool-cat">创作 · 图像</span></div><h3>Midjourney</h3><p>AI 图像生成服务，可用于视觉探索与概念草图尝试。</p><a class="tool-link" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a>
+          </article>
+          <article class="tool-card" data-category="效率" data-search="Notion AI 效率 笔记 文档 知识管理">
+            <div class="tool-top"><span class="tool-icon">N</span><span class="tool-cat">效率 · 知识管理</span></div><h3>Notion AI</h3><p>Notion 工作空间中的 AI 功能，可用于笔记与文档整理场景。</p><a class="tool-link" href="https://www.notion.so/product/ai" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a>
+          </article>
+        </div>
+        <div class="empty" id="tool-empty">没有找到匹配的工具，试试其他关键词或类别。</div>
+        <p class="disclosure">工具名称和官网入口仅用于个人资料整理；产品功能、价格、地区可用性可能变化。本站目前没有付费推广或返佣链接。</p>
+      </section>
+
+      <section class="section" id="inbox" style="padding-top:0">
+        <div class="inbox">
+          <div>
+            <p class="kicker">02 / QUICK CAPTURE</p><h2>随手收集箱</h2>
+            <p class="inbox-copy">看到有用的文章、工具或新想法，先把标题和链接存下来，之后再整理。这里是本地小工具，不需要注册账号。</p>
+            <span class="privacy-note"><b>●</b> 仅存于当前浏览器，不会上传或跨设备同步</span>
+          </div>
+          <div>
+            <form class="capture-form" id="capture-form">
+              <input id="capture-title" name="title" type="text" maxlength="100" placeholder="标题 / 灵感（必填）" aria-label="标题或灵感" required>
+              <select id="capture-category" name="category" aria-label="选择类别"><option>工具</option><option>文章</option><option>新闻线索</option><option>灵感</option></select>
+              <input class="full" id="capture-url" name="url" type="url" placeholder="来源链接（可选，需含 https://）" aria-label="来源链接">
+              <textarea id="capture-note" name="note" maxlength="300" placeholder="补充备注（可选）" aria-label="补充备注"></textarea>
+              <button type="submit">保存到本机　＋</button>
+            </form>
+            <div class="saved-list" id="saved-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="journal" style="padding-top:8px">
+        <div class="section-head">
+          <div><p class="kicker">03 / FIELD NOTES</p><h2>观察笔记</h2></div>
+          <p class="section-desc">内容位已搭好，等你补上真实体验、可核验的来源和自己的判断；这里没有虚构的实时新闻。</p>
+        </div>
+        <div class="journal">
+          <article class="journal-card"><div class="journal-meta"><span>栏目 · 工具体验</span><span class="pending">待填写</span></div><h3>新工具札记</h3><p>写下亲自试过的工具、适用场景、限制与来源链接。</p></article>
+          <article class="journal-card"><div class="journal-meta"><span>栏目 · 技术观察</span><span class="pending">待填写</span></div><h3>技术趋势观察</h3><p>记录值得追踪的变化，并附上原始出处与个人理解。</p></article>
+          <article class="journal-card"><div class="journal-meta"><span>栏目 · 工作流</span><span class="pending">待填写</span></div><h3>可复用的 AI 工作流</h3><p>把真实流程拆成步骤，分享输入、产出和适用边界。</p></article>
+        </div>
+      </section>
+
+      <section class="future" id="future">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="kicker">04 / FUTURE OPTIONS</p><h2>可以逐步开启的方向</h2></div>
+            <p class="section-desc">先持续整理内容，再按需要接入工具。以下都是规划占位，目前均未启用。</p>
+          </div>
+          <div class="future-grid">
+            <article class="future-card"><span>未来方向 01 · 未接入</span><h3>邮件通讯</h3><p>此处暂不提供邮箱输入，也不会收集订阅者信息；接好邮件服务后再开放订阅。</p></article>
+            <article class="future-card"><span>未来方向 02 · 未设置</span><h3>工具合作 / 联盟推荐</h3><p>目前没有返佣链接或付费合作；未来如有商业关系，将在对应条目旁清楚披露。</p></article>
+            <article class="future-card"><span>未来方向 03 · 未制作</span><h3>专题资料与数字产品</h3><p>可在积累足够内容后，再决定是否制作清单、指南或其他数字资料。</p></article>
+          </div>
+          <p class="future-note">说明：这是可扩展的内容站模板，不代表目前已有产品、合作关系或订阅服务。</p>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div><p class="kicker">05 / ABOUT</p><h2>关于作者</h2></div>
+        <p>这里留给你的个人介绍：可以写名字、关注方向、真实经历，以及为什么开始整理这些内容。当前信息尚未提供，因此没有预填个人履历、联系方式或身份主张。</p>
+      </section>
+    </main>
+    <footer><span>© 2026 新知手记 · 站名可替换</span><span>以好奇心开始，以来源和体验为准</span></footer>
+  </div>
+
+  <script>
+    (() => {
+      const search = document.getElementById('tool-search');
+      const cards = [...document.querySelectorAll('.tool-card')];
+      const filters = [...document.querySelectorAll('.filter')];
+      const empty = document.getElementById('tool-empty');
+      let activeFilter = 'all';
+      function filterTools() {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+          const textMatch = `${card.dataset.search} ${card.innerText}`.toLocaleLowerCase().includes(query);
+          const show = categoryMatch && textMatch;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      }
+      search.addEventListener('input', filterTools);
+      filters.forEach(button => button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(item => item.classList.toggle('active', item === button));
+        filterTools();
+      }));
+
+      const storeKey = 'xinzhishouji-collection-v1';
+      const form = document.getElementById('capture-form');
+      const list = document.getElementById('saved-list');
+      const readItems = () => {
+        try { return JSON.parse(localStorage.getItem(storeKey) || '[]'); }
+        catch { return []; }
+      };
+      const saveItems = items => {
+        try { localStorage.setItem(storeKey, JSON.stringify(items)); return true; }
+        catch { return false; }
+      };
+      function renderItems() {
+        const items = readItems();
+        if (!items.length) {
+          list.innerHTML = '<div class="saved-empty">收集箱还是空的，保存的条目会显示在这里。</div>';
+          return;
+        }
+        list.innerHTML = items.map(item => {
+          const title = escapeHtml(item.title);
+          const category = escapeHtml(item.category);
+          const href = safeUrl(item.url);
+          const source = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>` : `<small>${escapeHtml(item.note || '暂无备注')}</small>`;
+          return `<div class="saved-item"><div><strong>${title} <span style="color:#8993a7;font-weight:500">· ${category}</span></strong>${source}</div><button type="button" data-remove="${escapeHtml(item.id)}" aria-label="删除 ${title}">删除</button></div>`;
+        }).join('');
+      }
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      }
+      function safeUrl(value) {
+        if (!value) return '';
+        try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; }
+        catch { return ''; }
+      }
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const title = document.getElementById('capture-title').value.trim();
+        const url = document.getElementById('capture-url').value.trim();
+        const note = document.getElementById('capture-note').value.trim();
+        if (!title) return;
+        const items = readItems();
+        items.unshift({id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, title, url, note, category: document.getElementById('capture-category').value});
+        if (!saveItems(items)) {
+          list.innerHTML = '<div class="saved-empty">当前浏览器无法使用本地存储，请检查隐私设置后重试。</div>';
+          return;
+        }
+        form.reset();
+        renderItems();
+      });
+      list.addEventListener('click', event => {
+        const button = event.target.closest('[data-remove]');
+        if (!button) return;
+        const items = readItems().filter(item => item.id !== button.dataset.remove);
+        saveItems(items);
+        renderItems();
+      });
+      renderItems();
+    })();
+  </script>
+</body>
+</html>
